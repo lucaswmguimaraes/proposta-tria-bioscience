@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta de Projeto — Tria Bioscience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,900;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:  #00C389;
+      --red:    #E4002B;
+      --blue:   #009CDE;
+      --white:  #FFFFFF;
+      --off:    #F0F0F0;
+      --gray:   #888888;
+      --dark:   #0D0D0D;
+      --card:   #161616;
+      --border: rgba(255,255,255,0.08);
+      --font:   'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 96px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 120px 0 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,195,137,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,156,222,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      border: 1px solid rgba(0,195,137,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 40px;
+    }
+    .hero-label span {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 4px;
+    }
+    .hero-meta-item span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* ─── INTRO ─── */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .intro-grid h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .intro-grid h2 strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .intro-right p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .intro-right p:last-child { margin-bottom: 0; }
+
+    /* ─── SECTION LABELS ─── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 56px;
+    }
+    .section-title strong { color: var(--green); }
+
+    /* ─── PHASES ─── */
+    .phases { display: flex; flex-direction: column; gap: 2px; }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 32px;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+    .phase-card:hover { border-color: rgba(255,255,255,0.16); }
+
+    .phase-number {
+      width: 64px; height: 64px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .phase-1 .phase-number { background: rgba(0,195,137,0.12); color: var(--green); }
+    .phase-2 .phase-number { background: rgba(0,156,222,0.12); color: var(--blue); }
+    .phase-3 .phase-number { background: rgba(228,0,43,0.12);  color: var(--red); }
+    .phase-4 .phase-number { background: rgba(0,195,137,0.12); color: var(--green); }
+    .phase-5 .phase-number { background: rgba(0,156,222,0.12); color: var(--blue); }
+
+    .phase-body h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .phase-subtitle {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .deliverables {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .deliverables li {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+
+    .phase-price { text-align: right; flex-shrink: 0; }
+    .phase-price .price-value {
+      font-size: 22px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--white);
+    }
+    .phase-price .price-label {
+      font-size: 11px;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .phase-price .price-timing {
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* ─── INVESTMENT ─── */
+    .investment-box {
+      background: linear-gradient(135deg, rgba(0,195,137,0.08) 0%, rgba(0,156,222,0.08) 100%);
+      border: 1px solid rgba(0,195,137,0.2);
+      border-radius: 20px;
+      padding: 56px;
+    }
+    .investment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .investment-left h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .investment-total {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .investment-note {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+    .investment-right { }
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .payment-row:last-child { border-bottom: none; }
+    .payment-row span:first-child { color: rgba(255,255,255,0.6); }
+    .payment-row span:last-child { font-weight: 600; }
+    .badge-green {
+      background: rgba(0,195,137,0.15);
+      color: var(--green);
+      border: 1px solid rgba(0,195,137,0.3);
+      border-radius: 100px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ─── TIMELINE ─── */
+    .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 19px; top: 20px; bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--green), var(--blue), transparent);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 24px;
+      padding-bottom: 40px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-item:nth-child(2) .timeline-dot,
+    .timeline-item:nth-child(5) .timeline-dot { border-color: var(--blue); color: var(--blue); }
+    .timeline-item:nth-child(3) .timeline-dot { border-color: var(--red); color: var(--red); }
+    .timeline-content { padding-top: 8px; }
+    .timeline-content h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .timeline-content p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* ─── WHY ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .why-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .why-icon-1 { background: rgba(0,195,137,0.12); }
+    .why-icon-2 { background: rgba(0,156,222,0.12); }
+    .why-icon-3 { background: rgba(228,0,43,0.12); }
+    .why-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .why-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ─── NEXT STEPS ─── */
+    .next-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .next-left h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .next-left h2 strong { color: var(--green); }
+    .next-left p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .cta-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--green), #009CDE);
+      color: #000;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 16px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .cta-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .steps-list { display: flex; flex-direction: column; gap: 16px; }
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--green);
+    }
+    .step-text h5 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .step-text p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-brand {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .footer-brand span { color: var(--green); }
+    .footer-note {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ─── DIVIDER ─── */
+    .gradient-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--blue), transparent);
+      margin: 0;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      section { padding: 64px 0; }
+      .container { padding: 0 20px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+      .phase-card { grid-template-columns: 1fr; }
+      .phase-price { text-align: left; }
+      .investment-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .next-grid { grid-template-columns: 1fr; }
+      .hero-meta { gap: 24px; }
+      .investment-box { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-label"><span></span>Proposta de Projeto — 2026</div>
+      <h1>Construindo a<br /><em>Tria Bioscience</em><br />do zero.</h1>
+      <p class="hero-sub">
+        Identidade visual, presença digital completa, website e automação —
+        entregues em fases, com pagamento progressivo e qualidade
+        de marca internacional.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <label>Cliente</label>
+          <span>Tria Bioscience</span>
+        </div>
+        <div class="hero-meta-item">
+          <label>Site</label>
+          <span>triabiosciences.com.br</span>
+        </div>
+        <div class="hero-meta-item">
+          <label>Fases</label>
+          <span>5 entregas</span>
+        </div>
+        <div class="hero-meta-item">
+          <label>Investimento total</label>
+          <span>R$ 15.000 – R$ 20.300</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-line"></div>
+
+  <!-- INTRO -->
+  <section>
+    <div class="container">
+      <div class="intro-grid">
+        <div>
+          <p class="section-label">Contexto</p>
+          <h2>Uma marca que <strong>o mercado</strong> ainda não viu.</h2>
+        </div>
+        <div class="intro-right">
+          <p>
+            A Tria Bioscience entra num mercado em formação com uma vantagem
+            rara: produto de qualidade internacional, parceria exclusiva com a
+            TodoCann e um posicionamento que pode ser construído do zero —
+            sem legado, sem compromisso com o visual genérico de farmácia.
+          </p>
+          <p>
+            A proposta é criar uma identidade que mistura rigor científico com
+            linguagem cultural — a estética de uma collab de moda aplicada à
+            medicina. Uma marca que médicos respeitam e pacientes lembram.
+          </p>
+          <p>
+            O projeto é dividido em 5 fases independentes, cada uma com
+            entrega tangível e pagamento próprio. Você só avança quando
+            aprova.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section>
+    <div class="container">
+      <p class="section-label">O projeto</p>
+      <h2 class="section-title">5 fases. <strong>Entrega real</strong> em cada uma.</h2>
+
+      <div class="phases">
+
+        <div class="phase-card phase-1">
+          <div class="phase-number">01</div>
+          <div class="phase-body">
+            <h3>Identidade + Presença Digital</h3>
+            <p class="phase-subtitle">A fundação — tudo nasce aqui. Prazo: 7 a 10 dias úteis.</p>
+            <ul class="deliverables">
+              <li>Logo + variações</li>
+              <li>Paleta de cores</li>
+              <li>Tipografia</li>
+              <li>Elementos gráficos</li>
+              <li>Guia de aplicação</li>
+              <li>Brand Kit no Figma</li>
+              <li>Setup Instagram</li>
+              <li>Setup LinkedIn</li>
+              <li>Linktree</li>
+            </ul>
+          </div>
+          <div class="phase-price">
+            <p class="price-label">Investimento</p>
+            <p class="price-value">R$ 3.500–4.500</p>
+            <p class="price-timing">50% entrada · 50% entrega</p>
+          </div>
+        </div>
+
+        <div class="phase-card phase-2">
+          <div class="phase-number">02</div>
+          <div class="phase-body">
+            <h3>Papelaria Corporativa</h3>
+            <p class="phase-subtitle">Artes print-ready para impressão. Prazo: 5 a 7 dias úteis.</p>
+            <ul class="deliverables">
+              <li>Assinatura de e-mail (HTML)</li>
+              <li>Cartão de visita frente e verso</li>
+              <li>Pasta corporativa</li>
+              <li>Papel timbrado A4</li>
+            </ul>
+          </div>
+          <div class="phase-price">
+            <p class="price-label">Investimento</p>
+            <p class="price-value">R$ 1.500–2.000</p>
+            <p class="price-timing">50% entrada · 50% entrega</p>
+          </div>
+        </div>
+
+        <div class="phase-card phase-3">
+          <div class="phase-number">03</div>
+          <div class="phase-body">
+            <h3>Identidade para Redes Sociais</h3>
+            <p class="phase-subtitle">Todos os assets visuais para presença ativa. Prazo: 7 a 10 dias úteis.</p>
+            <ul class="deliverables">
+              <li>Fotos de perfil</li>
+              <li>Banners (FB · LinkedIn · YouTube)</li>
+              <li>Templates de posts</li>
+              <li>Templates de stories</li>
+              <li>Animações para Reels · TikTok</li>
+            </ul>
+          </div>
+          <div class="phase-price">
+            <p class="price-label">Investimento</p>
+            <p class="price-value">R$ 2.500–3.500</p>
+            <p class="price-timing">50% entrada · 50% entrega</p>
+          </div>
+        </div>
+
+        <div class="phase-card phase-4">
+          <div class="phase-number">04</div>
+          <div class="phase-body">
+            <h3>Website Completo</h3>
+            <p class="phase-subtitle">Site institucional em Next.js, publicado no Vercel. Prazo: 14 a 21 dias úteis.</p>
+            <ul class="deliverables">
+              <li>Projeto Next.js + Tailwind + shadcn/ui</li>
+              <li>Design premium responsivo</li>
+              <li>GA4 + GTM + Meta Pixel</li>
+              <li>SEO técnico + Schema markup</li>
+              <li>Deploy no Vercel</li>
+              <li>Verificação legal ANVISA</li>
+            </ul>
+          </div>
+          <div class="phase-price">
+            <p class="price-label">Investimento</p>
+            <p class="price-value">R$ 5.500–7.500</p>
+            <p class="price-timing">30% entrada · 40% design · 30% entrega</p>
+          </div>
+        </div>
+
+        <div class="phase-card phase-5">
+          <div class="phase-number">05</div>
+          <div class="phase-body">
+            <h3>Chatbot WhatsApp com IA</h3>
+            <p class="phase-subtitle">Atendimento automatizado com menus e IA. Prazo: 7 a 10 dias úteis.</p>
+            <ul class="deliverables">
+              <li>5 menus automáticos</li>
+              <li>Respostas com IA (Claude)</li>
+              <li>Fluxo no n8n</li>
+              <li>Integração WhatsApp Business</li>
+              <li>Captura de leads automática</li>
+            </ul>
+          </div>
+          <div class="phase-price">
+            <p class="price-label">Investimento</p>
+            <p class="price-value">R$ 2.000–2.800</p>
+            <p class="price-timing">50% entrada · 50% entrega</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section>
+    <div class="container">
+      <div class="investment-box">
+        <div class="investment-grid">
+          <div class="investment-left">
+            <h3>Investimento total do projeto</h3>
+            <p class="investment-total">R$ 15.000–<br/>20.300</p>
+            <p class="investment-note">
+              Valor por fase — você paga e aprova cada entrega antes de avançar.
+              Nenhuma fase seguinte começa sem aprovação da anterior.
+            </p>
+          </div>
+          <div class="investment-right">
+            <div class="payment-row">
+              <span>Fase 1 — Identidade + Presença</span>
+              <span>R$ 3.500–4.500</span>
+            </div>
+            <div class="payment-row">
+              <span>Fase 2 — Papelaria Corporativa</span>
+              <span>R$ 1.500–2.000</span>
+            </div>
+            <div class="payment-row">
+              <span>Fase 3 — Social Media Identity</span>
+              <span>R$ 2.500–3.500</span>
+            </div>
+            <div class="payment-row">
+              <span>Fase 4 — Website Completo</span>
+              <span>R$ 5.500–7.500</span>
+            </div>
+            <div class="payment-row">
+              <span>Fase 5 — Chatbot WhatsApp</span>
+              <span>R$ 2.000–2.800</span>
+            </div>
+            <div class="payment-row" style="padding-top:20px; margin-top:4px; border-top: 1px solid rgba(0,195,137,0.3); border-bottom:none;">
+              <span style="font-weight:700; color:#fff;">Total do projeto</span>
+              <span style="color: var(--green); font-size:18px;">R$ 15.000–20.300</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items:start;">
+        <div>
+          <p class="section-label">Cronograma</p>
+          <h2 class="section-title" style="margin-bottom:40px;">Marca no ar em <strong>60 dias.</strong></h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">1</div>
+              <div class="timeline-content">
+                <h4>Semana 1–2</h4>
+                <p>Fase 1 — Logo, identidade visual, brand kit, Instagram, LinkedIn e Linktree entregues.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">2</div>
+              <div class="timeline-content">
+                <h4>Semana 3</h4>
+                <p>Fase 2 — Papelaria corporativa print-ready para gráfica.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">3</div>
+              <div class="timeline-content">
+                <h4>Semana 4–5</h4>
+                <p>Fase 3 — Templates de redes sociais, banners e animações.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">4</div>
+              <div class="timeline-content">
+                <h4>Semana 5–7</h4>
+                <p>Fase 4 — Website em Next.js, tracking e pesquisa legal ANVISA.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">5</div>
+              <div class="timeline-content">
+                <h4>Semana 7–8</h4>
+                <p>Fase 5 — Chatbot WhatsApp com IA e fluxo n8n no ar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="section-label">Por que fases?</p>
+          <h2 class="section-title" style="margin-bottom:32px;">Controle total,<br /><strong>risco zero.</strong></h2>
+          <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.8; margin-bottom:20px;">
+            Cada fase tem início, meio e fim definidos. Você recebe, revisa
+            e aprova antes de qualquer pagamento seguinte. Se em algum
+            momento algo não estiver certo, ajustamos antes de avançar.
+          </p>
+          <p style="font-size:15px; color:rgba(255,255,255,0.55); line-height:1.8;">
+            Isso também significa que, se o negócio mudar de direção,
+            você nunca pagou por algo que não vai usar. O projeto
+            cresce no ritmo certo para a Tria.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="container">
+      <p class="section-label">Diferenciais</p>
+      <h2 class="section-title">Por que essa abordagem<br /><strong>funciona.</strong></h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon why-icon-1">🧬</div>
+          <h4>Entendemos o mercado</h4>
+          <p>
+            Cannabis medicinal tem regras específicas de comunicação no Brasil.
+            Cada entregável considera ANVISA, CONAR e as limitações de
+            plataformas de anúncio — sem surpresas jurídicas depois.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon why-icon-2">📐</div>
+          <h4>Design system escalável</h4>
+          <p>
+            O brand kit entregue no Figma tem tokens, componentes e regras
+            claras. Qualquer designer ou desenvolvedor que a Tria contratar
+            no futuro consegue trabalhar dentro do sistema sem desvirtuar
+            a marca.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon why-icon-3">📊</div>
+          <h4>Tracking desde o dia 1</h4>
+          <p>
+            O site já nasce com GA4, GTM e Meta Pixel configurados. Você
+            começa a coletar dados desde o primeiro acesso — sem perder
+            histórico de audiência quando as campanhas começarem.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section>
+    <div class="container">
+      <div class="next-grid">
+        <div class="next-left">
+          <h2>Pronto para começar<br />pela <strong>Fase 1?</strong></h2>
+          <p>
+            A Fase 1 já entrega algo concreto para apresentar internamente:
+            logo, identidade visual completa, perfis no Instagram e LinkedIn
+            configurados e brand kit no Figma — em até 10 dias úteis.
+          </p>
+          <a href="https://wa.me/5511999999999" class="cta-primary">
+            Fechar Fase 1 agora
+          </a>
+        </div>
+        <div class="next-left">
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">
+                <h5>Confirme a Fase 1</h5>
+                <p>Envie a confirmação por WhatsApp e o briefing completo.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">
+                <h5>Entrada de 50%</h5>
+                <p>R$ 1.750–2.250 via PIX para dar início ao trabalho.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">
+                <h5>Revisão e aprovação</h5>
+                <p>Até 2 rodadas de revisão incluídas em cada fase.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text">
+                <h5>Entrega + saldo</h5>
+                <p>Recebe todos os arquivos após pagamento do saldo restante.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-line"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">WISDOM AGENCY <span>×</span> TRIA BIOSCIENCE</div>
+        <div class="footer-note">Proposta válida por 15 dias · Abril 2026</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
